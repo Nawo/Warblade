@@ -1,4 +1,5 @@
 #include "GameState.h"
+#include "Input.h"
 
 //////////////////////////////////////////////////
 //
@@ -6,9 +7,12 @@
 //
 //////////////////////////////////////////////////
 
+#include <chrono>
+
 double GameState::GetTickCount(void)
 {
-	return this->currentTime = GetTickCount64();
+	static sf::Clock clock;
+	return this->currentTime = clock.getElapsedTime().asMilliseconds();
 }
 
 GameState::GameState(RenderWindow* window)
@@ -23,6 +27,9 @@ GameState::GameState(RenderWindow* window)
 	this->gui = new Gui();
 
 	this->gameSound->playMusic("backgroundMusic", 1);
+	
+	this->firstEnemySpawnTime = 0;
+	this->secondEnemySpawnTime = 0;
 }
 
 GameState::~GameState()
@@ -142,17 +149,17 @@ void GameState::updateInput(RenderTarget* target, const float& dt)
 {
 	this->checkForQuit();
 
-	if (Keyboard::isKeyPressed(Keyboard::Left))
+	if (Input::isKeyPressed(Keyboard::Left))
 	{
 		this->player->playerMove(target, dt, -1.f, 0.f);
 	}
-	if (Keyboard::isKeyPressed(Keyboard::Right))
+	if (Input::isKeyPressed(Keyboard::Right))
 	{
 		this->player->playerMove(target, dt, 1.f, 0.f);
 	}
 
 	///////////// STRZELANIE ////////////
-	if (Keyboard::isKeyPressed(Keyboard::LControl))
+	if (Input::isKeyPressed(Keyboard::Space))
 	{
 		if (this->player->canAttack == true)
 		{
@@ -251,7 +258,7 @@ void GameState::updateBulletPlayer(RenderTarget* target)
 	for (auto* bullet : this->bullets)
 	{
 
-		if (bullet->getBulletBounds().findIntersection(this->player->getPlayerBounds()))
+		if (bullet->getBulletBounds().intersects(this->player->getPlayerBounds()))
 		{
 			if (bullet->getBulletType() == "enemyShot" &&  // jezeli bullet jest od enemy
 				bullet_deleted == false)
@@ -312,7 +319,7 @@ void GameState::updateBulletEnemy(RenderTarget* target)
 		counter_enemy = 0;
 		for (auto* enemy : this->enemies)
 		{
-			if (bullet->getBulletBounds().findIntersection(enemy->getEnemyBounds())) // Sprawdzanie czy bullet trafil w enemy 
+			if (bullet->getBulletBounds().intersects(enemy->getEnemyBounds())) // Sprawdzanie czy bullet trafil w enemy 
 			{
 				if (bullet->getBulletType() != "enemyShot"  // jesli bullet nie jest od enemy (zeby enemy nie zabijali enemy)
 					&& enemy_deleted == false
@@ -386,7 +393,7 @@ void GameState::updateMousePosition()
 
 void GameState::checkForQuit()
 {
-	if (Keyboard::isKeyPressed((Keyboard::Escape)))
+	if (Input::isKeyPressed((Keyboard::Escape)))
 		this->quit = true;
 }
 

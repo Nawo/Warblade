@@ -5,6 +5,7 @@
 //////////////////////////////////////////////////
 
 #include "GameSystem.h"
+#include "Input.h"
 
 //////////////////////////////////////////////////
 //
@@ -55,8 +56,8 @@ void GameSystem::endApplication()
 void GameSystem::initWindow()
 {
 
-	this->videoMode.size.y = 720;
-	this->videoMode.size.x = 1280;
+	this->videoMode.height = 720;
+	this->videoMode.width = 1280;
 
 	this->window = new RenderWindow(this->videoMode, "Warblade project by Roman Nawrot", Style::Titlebar | Style::Close);
 
@@ -96,6 +97,14 @@ void GameSystem::updateEvents()
 		if (this->event.type == Event::Closed)
 		{
 			this->window->close();
+		}
+		else if (this->event.type == Event::KeyPressed)
+		{
+			Input::setKey(this->event.key.code, true);
+		}
+		else if (this->event.type == Event::KeyReleased)
+		{
+			Input::setKey(this->event.key.code, false);
 		}
 	}
 }

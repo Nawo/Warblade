@@ -1,4 +1,5 @@
 #include "State.h"
+#include "Input.h"
 
 State::State(RenderWindow* window)
 {
@@ -22,7 +23,7 @@ const bool& State::getNext() const
 
 void State::checkForQuit()
 {
-	if (Keyboard::isKeyPressed((Keyboard::Escape)))
+	if (Input::isKeyPressed((Keyboard::Escape)))
 		this->quit = true;
 }
 

@@ -1,4 +1,4 @@
-﻿#include "Player.h"
+#include "Player.h"
 
 Player::Player()
 {
@@ -25,6 +25,9 @@ void Player::initVariables()
 	this->hp = this->hpMax;
 	this->points = 0;
 	this->level = 1;
+	this->canAttack = true;
+	this->firstAttackTime = 0;
+	this->secondAttackTime = 0;
 
 	cout << "Initializated player variables" << endl;
 
@@ -36,7 +39,6 @@ void Player::initPlayer()
 	if (!this->playerTexture.loadFromFile("../Textures/playerTexture.png"))
 	{
 		cout << "LOAD PLAYER TEXTURE FAILED" << endl;
-		system("pause");
 	}
 
 	this->player.setTexture(this->playerTexture);

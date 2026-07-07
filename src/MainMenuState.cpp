@@ -1,4 +1,5 @@
-﻿#include "MainMenuState.h"
+#include "MainMenuState.h"
+#include "Input.h"
 
 MainMenuState::MainMenuState(RenderWindow* window)
 	: State(window)
@@ -16,7 +17,7 @@ MainMenuState::~MainMenuState()
 
 void MainMenuState::checkForQuit()
 {
-	if (Keyboard::isKeyPressed((Keyboard::Escape)))
+	if (Input::isKeyPressed((Keyboard::Escape)))
 		this->quit = true;
 }
 

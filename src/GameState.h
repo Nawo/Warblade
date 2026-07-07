@@ -3,6 +3,8 @@
 
 #include "State.h"
 
+#include <cstdint>
+
 class GameState :
     public State
 {
@@ -11,7 +13,7 @@ private:
 	//Game
 	bool gameOver = false;
 	int level = 1;
-	ULONGLONG currentTime;
+	uint64_t currentTime;
 
 	double GetTickCount(void);
 

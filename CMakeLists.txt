@@ -1,21 +1,13 @@
 cmake_minimum_required(VERSION 3.18)
 project(WarbladeApp)
 
-# set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/bin/lib)
-# set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/bin/lib)
-# set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/bin)
+include(FetchContent)
+FetchContent_Declare(SFML
+    GIT_REPOSITORY https://github.com/SFML/SFML.git
+    GIT_TAG 2.6.x
+)
+FetchContent_MakeAvailable(SFML)
 
-# file(GLOB CLASSES ${CMAKE_SOURCE_DIR}/src/*.cpp)
-
-# set(SOURCES ${CLASSES})
-
-# add_executable(app
-#     ${SOURCES}
-# )
-
-# target_include_directories(app PUBLIC Lib/include)
-
-# file(GLOB SFML_LIBS Lib/lib/*)
-# target_link_libraries(app ${SFML_LIBS})
+file(COPY Textures Sounds Fonts DESTINATION ${CMAKE_BINARY_DIR})
 
 add_subdirectory(src)
