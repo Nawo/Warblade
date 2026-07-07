@@ -12,3 +12,4 @@ Wszystkie znaczące zmiany w tym projekcie będą dokumentowane w tym pliku.
   - Naprawiono problem z niedziałającą klawiaturą na macOS (błąd "We got a keyboard without any keys") implementując własny menedżer wejścia bazujący na buforowaniu zdarzeń `sf::Event` zamiast wadliwego `sf::Keyboard::isKeyPressed`.
   - Naprawiono problem z jednorazowym strzelaniem wynikający ze specyficznego działania funkcji `std::chrono::time_since_epoch().count()`. Zamieniono to na prosty mechanizm `sf::Clock` odliczający milisekundy od włączenia gry, uodparniając kod na przepełnienie typu `int`. Zadbano też o inicjalizację zmiennych logicznych gracza w `Player.cpp`.
   - Zmieniono przycisk strzelania z `LControl` na `Spację`, by ominąć systemowe ograniczenia macOS powodujące blokowanie ruchu statku, gdy wciśnięty był klawisz modyfikatora.
+  - Dodano plik `.gitignore`, usunięto z repozytorium pliki w `build/` oraz pliki systemowe.
