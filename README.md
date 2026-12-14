@@ -4,10 +4,12 @@
 
 A small arcade space shooter written in C++ with [SFML](https://www.sfml-dev.org/).
 
-This was my **first bigger C++ project**: a coursework game made at the Wrocław University of Science and
-Technology in 2020 (Windows, MinGW). It was later ported to macOS/Linux and now builds on all three systems
-with CMake, which downloads SFML automatically. The code is kept as it was written back then, apart from
-fixes needed to build and run it.
+**This was my first C++ project**, written in 2020 as a course project at the
+[Wrocław University of Science and Technology](https://pwr.edu.pl/en/) (Windows, MinGW).
+It was later ported to macOS/Linux and now builds on all three systems with CMake, which downloads SFML
+automatically. The code is kept as it was written back then, apart from fixes needed to build and run it.
+
+![Warblade gameplay](docs/screenshot.png)
 
 ## Download
 
@@ -77,6 +79,7 @@ src/        game code: states (main menu, game), player, enemies, bullets, GUI, 
 Textures/   sprites and backgrounds
 Sounds/     music and sound effects
 Fonts/      "No Virus" font
+docs/       screenshot
 ```
 
 ## Credits and license

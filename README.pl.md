@@ -4,10 +4,12 @@
 
 Mała zręcznościowa strzelanka kosmiczna napisana w C++ z biblioteką [SFML](https://www.sfml-dev.org/).
 
-To mój **pierwszy większy projekt w C++**: gra zaliczeniowa z Politechniki Wrocławskiej z 2020 roku
-(Windows, MinGW). Później przeniosłem ją na macOS i Linuksa, a teraz buduje się na wszystkich trzech systemach
-przez CMake, który sam pobiera SFML. Kod zostawiłem taki, jaki napisałem wtedy, z wyjątkiem poprawek
-potrzebnych do zbudowania i uruchomienia.
+**To mój pierwszy projekt w C++**, napisany w 2020 roku jako projekt zaliczeniowy na
+[Politechnice Wrocławskiej](https://pwr.edu.pl/) (Windows, MinGW). Później przeniosłem go na macOS i Linuksa,
+a teraz buduje się na wszystkich trzech systemach przez CMake, który sam pobiera SFML. Kod zostawiłem taki,
+jaki napisałem wtedy, z wyjątkiem poprawek potrzebnych do zbudowania i uruchomienia.
+
+![Rozgrywka w Warblade](docs/screenshot.png)
 
 ## Pobieranie
 
