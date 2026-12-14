@@ -2,11 +2,11 @@
 
 Background::Background()
 {
-	if (!this->backbround1Texture.loadFromFile("../Textures/backGround1texture.png"))
+	if (!this->backbround1Texture.loadFromFile("Textures/backGround1texture.png"))
 	{
 		cout << "LOAD BACKGROUND1 TEXTURE FAILED" << endl;
 	}
-	if (!this->backbround2Texture.loadFromFile("../Textures/backGround2texture.png"))
+	if (!this->backbround2Texture.loadFromFile("Textures/backGround2texture.png"))
 	{
 		cout << "LOAD BACKGROUND2 TEXTURE FAILED" << endl;
 	}

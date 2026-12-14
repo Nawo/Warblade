@@ -3,7 +3,7 @@
 Gui::Gui()
 {
 
-	if (!font.loadFromFile("../Fonts/No Virus.ttf"))
+	if (!font.loadFromFile("Fonts/No Virus.ttf"))
 	{
 		cout << "FAILED GUI FONTS LOAD!" << endl;
 	}

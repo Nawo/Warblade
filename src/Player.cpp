@@ -36,7 +36,7 @@ void Player::initVariables()
 void Player::initPlayer()
 {
 
-	if (!this->playerTexture.loadFromFile("../Textures/playerTexture.png"))
+	if (!this->playerTexture.loadFromFile("Textures/playerTexture.png"))
 	{
 		cout << "LOAD PLAYER TEXTURE FAILED" << endl;
 	}

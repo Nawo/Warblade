@@ -5,6 +5,7 @@ State::State(RenderWindow* window)
 {
 	this->window = window;
 	this->quit = false;
+	this->next = false;
 }
 
 State::~State()

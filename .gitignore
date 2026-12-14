@@ -1,2 +1,10 @@
 build/
+build-*/
+cmake-build-*/
+Warblade-*/
+Warblade-*.zip
+Warblade-*.tar.gz
+.vscode/
+.idea/
+.vs/
 .DS_Store

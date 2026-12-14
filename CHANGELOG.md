@@ -2,7 +2,27 @@
 
 Wszystkie znaczące zmiany w tym projekcie będą dokumentowane w tym pliku.
 
-## [Unreleased]
+## [1.0.0] - 2026-12-14
+Pierwsze wydanie z gotowymi paczkami dla Windows, macOS i Linuksa.
+
+### Dodano
+- GitHub Actions: build na Windows (MSVC), macOS (uniwersalny arm64 + x86_64) i Linux; po tagu `v*` paczki
+  trafiają do wydania na GitHubie.
+- Paczka `Warblade.app` na macOS z zasobami w `Contents/Resources` i frameworkami SFML (OpenAL, FLAC, Vorbis,
+  FreeType) w `Contents/Frameworks`.
+- `LICENSE` (MIT), angielski `README.md` i polski `README.pl.md`.
+
+### Zmieniono
+- SFML przypięty do wersji 2.6.2 (wcześniej ruchoma gałąź `2.6.x`) i linkowany statycznie.
+- Gra szuka zasobów względem pliku wykonywalnego, więc działa niezależnie od katalogu, z którego ją uruchomiono
+  (`bin/` obok `Textures/`, `Sounds/`, `Fonts/`; na macOS `Contents/Resources`).
+- Na Windows gra nie otwiera okna konsoli; `openal32.dll` jest kopiowany obok pliku `.exe`.
+- Usunięto z repozytorium nieużywane biblioteki i nagłówki SFML dla MinGW (`include/`, `lib/`).
+
+### Naprawiono
+- Niezainicjalizowana flaga `next` w `State`: menu główne mogło zostać pominięte przy starcie.
+
+## Port na macOS (2026-07)
 ### Zmieniono
 - Portowanie gry na macOS:
   - Zastąpiono stare biblioteki SFML dla MinGW mechanizmem `FetchContent` w CMake, aby biblioteka SFML pobierała się i budowała automatycznie z GitHuba podczas kompilacji.

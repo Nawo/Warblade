@@ -18,7 +18,7 @@ void Enemy::initEnemy(int type)
 	if (type == 1)
 	{
 
-		if (!this->enemyTexture.loadFromFile("../Textures/enemyTexture.png"))
+		if (!this->enemyTexture.loadFromFile("Textures/enemyTexture.png"))
 		{
 			cout << "LOAD ENEMY TEXTURE FAILED" << endl;
 		}
@@ -42,7 +42,7 @@ void Enemy::initEnemy(int type)
 	else if (type == 2)
 	{
 
-		if (!this->enemyTexture.loadFromFile("../Textures/enemyTexture.png"))
+		if (!this->enemyTexture.loadFromFile("Textures/enemyTexture.png"))
 		{
 			cout << "LOAD ENEMY TEXTURE FAILED" << endl;
 		}
@@ -65,7 +65,7 @@ void Enemy::initEnemy(int type)
 
 	else if (type == 3)
 	{
-		if (!this->enemyTexture.loadFromFile("../Textures/enemyTexture.png"))
+		if (!this->enemyTexture.loadFromFile("Textures/enemyTexture.png"))
 		{
 			cout << "LOAD ENEMY TEXTURE FAILED" << endl;
 		}
